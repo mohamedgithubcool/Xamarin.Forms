@@ -22,12 +22,15 @@ namespace BackButtonHomePage.Views
 
             if (lastNavigated.BindingContext is IBackButtonAware viewModel)
             {
-                var isBack = viewModel.OnBackButtonPressed();
+                var shouldGoHome = viewModel.OnBackButtonPressed();
+                if (shouldGoHome)
+                {
+                    _vm.NavigateHome();
+                    return true; // Suppress default navigation
+                }
 
-                if (!isBack) _vm.NavigateHome();
-
-                return !isBack;
-            }    
+                return false; // Allow default navigation
+            }
 
             return base.OnBackButtonPressed();
         }

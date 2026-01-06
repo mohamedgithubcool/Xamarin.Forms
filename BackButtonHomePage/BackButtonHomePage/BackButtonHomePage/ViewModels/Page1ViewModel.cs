@@ -10,7 +10,8 @@ namespace BackButtonHomePage.ViewModels
     {
         public bool OnBackButtonPressed()
         {
-            return false; // We are telling the system to go to Home Page instead of Device's Home 
+            // Returning true indicates to the MasterDetailPage that we want to navigate home.
+            return true;
         }
     }
 }
