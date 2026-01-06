@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace BackButtonHomePage.ViewModels.Base
+namespace BackButtonHomePage
 {
     public interface IBackButtonAware
     {
